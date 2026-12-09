@@ -300,5 +300,3 @@ schemas/                 JSON schema for configuration
 ## License
 
 MIT. See `LICENSE`.
-#   b o i l e r p l a t e _ m u l t i a g e n t s  
- 

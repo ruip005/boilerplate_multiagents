@@ -1,0 +1,39 @@
+{
+  "made-session-context": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node .agents/hooks/antigravity-hook.mjs session-start",
+        "timeout": 5
+      }
+    ]
+  },
+  "made-safety-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agents/hooks/antigravity-hook.mjs pre-tool",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "made-audit-log": {
+    "PostToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agents/hooks/antigravity-hook.mjs audit",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

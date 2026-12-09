@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "made": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "scripts/made-mcp.mjs"
+      ],
+      "timeout": 1860000
+    }
+  }
+}

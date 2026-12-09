@@ -1,0 +1,162 @@
+{
+  "$schema": "./schemas/made.config.schema.json",
+  "project": {
+    "name": "MADE Demo Workspace",
+    "description": "Fictional multi-agent software project used to demonstrate routing and orchestration."
+  },
+  "routing": {
+    "defaultProvider": "antigravity",
+    "defaultComplexity": "auto",
+    "advisor": {
+      "provider": "antigravity",
+      "models": {
+        "antigravity": {
+          "id": "gemini-4-neon-high",
+          "effort": "high",
+          "agent": "made-advisor"
+        },
+        "claude": {
+          "id": "haiku",
+          "agent": "made-advisor"
+        }
+      },
+      "timeoutMs": 600000
+    },
+    "thresholds": {
+      "hydrogenMax": 29,
+      "neonMax": 59
+    },
+    "criticalKeywords": [
+      "authentication",
+      "authorization",
+      "security",
+      "cryptography",
+      "secret",
+      "credential",
+      "payment",
+      "billing",
+      "multi-tenant",
+      "tenant isolation",
+      "rls",
+      "row level security",
+      "migration",
+      "production",
+      "data loss",
+      "permission",
+      "firewall",
+      "encryption",
+      "infrastructure",
+      "incident",
+      "compliance",
+      "gdpr"
+    ],
+    "highComplexityKeywords": [
+      "architecture",
+      "distributed",
+      "concurrency",
+      "race condition",
+      "refactor",
+      "event-driven",
+      "replication",
+      "consistency",
+      "protocol",
+      "scalability",
+      "orchestration"
+    ],
+    "mediumComplexityKeywords": [
+      "implement",
+      "integration",
+      "api",
+      "endpoint",
+      "database",
+      "queue",
+      "cache",
+      "component",
+      "service",
+      "workflow",
+      "feature",
+      "test",
+      "bug",
+      "debug"
+    ],
+    "maxEscalations": 2,
+    "escalateOnNonZeroExit": true,
+    "escalateOnIncompleteResponse": true,
+    "requireExplicitCompleteMarker": false
+  },
+  "providers": {
+    "antigravity": {
+      "enabled": true,
+      "command": "agy",
+      "timeoutMs": 1800000,
+      "outputFormat": "json",
+      "models": {
+        "hydrogen": {
+          "id": "gemini-4-hydrogen-medium",
+          "effort": "medium",
+          "tier": 1
+        },
+        "neon": {
+          "id": "gemini-4-neon-high",
+          "effort": "high",
+          "tier": 2
+        },
+        "carbon": {
+          "id": "gemini-4-carbon-high",
+          "effort": "high",
+          "tier": 3
+        },
+        "architect": {
+          "id": "gemini-4-carbon-high",
+          "effort": "high",
+          "tier": 3
+        }
+      },
+      "reviewAgent": "made-reviewer"
+    },
+    "claude": {
+      "enabled": true,
+      "command": "claude",
+      "timeoutMs": 1800000,
+      "outputFormat": "json",
+      "models": {
+        "hydrogen": {
+          "id": "haiku",
+          "tier": 1
+        },
+        "neon": {
+          "id": "sonnet",
+          "tier": 2
+        },
+        "carbon": {
+          "id": "opus",
+          "tier": 3
+        },
+        "architect": {
+          "id": "opus",
+          "tier": 3
+        }
+      },
+      "reviewAgent": "made-reviewer"
+    }
+  },
+  "safety": {
+    "neverSkipPermissions": true,
+    "requireReviewForCriticalTasks": true,
+    "blockDangerousShellPatterns": true,
+    "protectedPaths": [
+      ".env",
+      ".env.*",
+      "secrets/**",
+      "certs/**",
+      "*.pem",
+      "*.key"
+    ],
+    "maxPromptChars": 50000
+  },
+  "queue": {
+    "root": ".agents/tasks",
+    "lockLeaseMs": 3600000,
+    "writeArtifacts": true
+  }
+}

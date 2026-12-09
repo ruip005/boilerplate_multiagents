@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.made/logs/*.log
+.made/logs/*.jsonl
+.made/tmp/
+.DS_Store
+Thumbs.db
+*.swp
+# Runtime MADE queue records and locks (keep directory placeholders tracked)
+.agents/tasks/inbox/*.json
+.agents/tasks/ready/*.json
+.agents/tasks/claimed/*.json
+.agents/tasks/in-progress/*.json
+.agents/tasks/review/*.json
+.agents/tasks/completed/*.json
+.agents/tasks/failed/*.json
+.agents/tasks/locks/*.lock/
+.agents/tasks/artifacts/*/
+!.agents/tasks/artifacts/.gitkeep

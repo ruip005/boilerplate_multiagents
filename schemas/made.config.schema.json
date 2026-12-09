@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MADE configuration",
+  "type": "object",
+  "required": ["project", "routing", "providers", "safety", "queue"],
+  "properties": {
+    "project": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "description": { "type": "string" } }, "additionalProperties": true },
+    "routing": { "type": "object", "required": ["defaultProvider", "thresholds", "maxEscalations"], "properties": { "defaultProvider": { "enum": ["antigravity", "claude"] }, "thresholds": { "type": "object", "properties": { "hydrogenMax": { "type": "integer" }, "neonMax": { "type": "integer" } }, "required": ["hydrogenMax", "neonMax"] }, "maxEscalations": { "type": "integer", "minimum": 0, "maximum": 5 } }, "additionalProperties": true },
+    "providers": { "type": "object", "minProperties": 1 },
+    "safety": { "type": "object" },
+    "queue": { "type": "object", "required": ["root"] }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,64 @@
+name: Agent task
+description: Create a scoped task suitable for MADE routing and multi-agent execution.
+title: "[Task]: "
+labels: ["agent-task", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Write outcome-focused work. The MADE Advisor/Router will classify risk and model tier; labels do not force a model."
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What outcome must be delivered?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Repository context
+      description: Relevant modules, files, related issues, constraints or prior decisions.
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: "- [ ] ...\n- [ ] ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - low
+        - medium
+        - high
+        - critical
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Known risk
+      options:
+        - standard
+        - elevated
+        - security / data integrity / production critical
+        - unknown
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies / blockers
+    validations:
+      required: false
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification expectations
+      description: Tests, manual checks, security review, migration validation, etc.
+    validations:
+      required: false

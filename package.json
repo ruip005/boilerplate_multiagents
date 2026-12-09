@@ -1,0 +1,15 @@
+{
+  "name": "made-multi-agent-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local-first multi-agent orchestration boilerplate for Antigravity and Claude Code.",
+  "engines": { "node": ">=20.11.0" },
+  "scripts": {
+    "made": "node ./scripts/made.mjs",
+    "mcp": "node ./scripts/made-mcp.mjs",
+    "test": "node --test",
+    "doctor": "node ./scripts/made.mjs doctor",
+    "demo": "node ./scripts/made.mjs demo"
+  }
+}
